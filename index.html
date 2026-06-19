@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanjilla Tabassum Tarin | Financial Analytics Portfolio</title>
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #131a2c;
+            --bg-badge: #1e2942;
+            --accent: #38bdf8;
+            --accent-dim: rgba(56, 189, 248, 0.15);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #22314d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'SF Pro Display', -apple-system, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        section {
+            padding: 8rem 2rem 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .badge-welcome {
+            background: var(--accent-dim);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            width: fit-content;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        #hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--bg-main);
+            padding: 0.85rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Technical Toolkit Grid */
+        .grid-about {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+        }
+
+        .toolkit-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .toolkit-list li {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toolkit-list li::before {
+            content: "→";
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Projects Section */
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 3rem;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 3rem;
+            margin-bottom: 2.5rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-meta h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-num {
+            font-family: monospace;
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            max-width: 900px;
+        }
+
+        /* Stat Blocks Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-box {
+            background: var(--bg-badge);
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            border-radius: 6px;
+        }
+
+        .metric-val {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: monospace;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.25rem;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 2.8rem; }
+            .grid-about { grid-template-columns: 1fr; gap: 2rem; }
+            .project-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">TARIN<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Research Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="badge-welcome">FINANCIAL ANALYTICS & REPLICABLE QUANT RESEARCH</div>
+            <h1>Tanjilla Tabassum Tarin</h1>
+            <p>BBA student specializing in data engineering pipelines, empirical volatility forecasting, and deep learning implementations for risk asset ecosystems.</p>
+            <div>
+                <a href="#projects" class="btn-primary">Explore Research Dossier</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="grid-about">
+                <div>
+                    <h2>Quantitative Profile</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                        I build analytical frameworks that blend formal corporate finance principles with scalable computing architectures. My curriculum focuses heavily on time-series econometrics, stationarity conditioning, and neural-network model evaluation rules.
+                    </p>
+                    <p style="color: var(--text-muted);">
+                        I prioritize reproducibility and strict out-of-sample data protocols to protect institutional asset strategies against overfitting and validation leakage.
+                    </p>
+                </div>
+                <div>
+                    <h2>Technical Stack</h2>
+                    <ul class="toolkit-list">
+                        <li>Python (Pandas / NumPy)</li>
+                        <li>GARCH(1,1) Architecture</li>
+                        <li>ARIMA Modeling</li>
+                        <li>LSTM Neural Networks</li>
+                        <li>Time-Series Stationarity</li>
+                        <li>Risk Minimization Maps</li>
+                        <li>Corporate Diagnostic Audits</li>
+                        <li>Jupyter Execution Kernels</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Featured Quantitative Projects</h2>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-num">PROJECT 01</div>
+                        <h3>Corporate Diagnostics & Capital Allocation Optimization</h3>
+                        <p style="color: var(--accent); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem;">Focus: Nabajatra Textiles PLC</p>
+                    </div>
+                </div>
+                <p class="project-desc">
+                    Constructed a comprehensive diagnostic evaluation of core corporate liquidity, operational profitability profiles, and structural debt leverages. Designed custom portfolio risk-return maps to systematically guide investment committee capital allocations.
+                </p>
+                <div class="tag-row">
+                    <span class="tag">Ratio Architecture</span>
+                    <span class="tag">Corporate Evaluation</span>
+                    <span class="tag">Capital Optimization</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-num">PROJECT 02</div>
+                        <h3>Empirical Market Risk Audit & GARCH(1,1) Forecasting</h3>
+                        <p style="color: var(--accent); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem;">Focus: Tesla Inc. (NASDAQ: TSLA)</p>
+                    </div>
+                </div>
+                <p class="project-desc">
+                    Engineered an empirical conditional variance pipeline modeling non-normal stock return dynamics and historical volatility clustering. Developed custom descaling parameters to stabilize optimization matrices and implemented a 30-day forward annualized risk outlook.
+                </p>
+                
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <div class="metric-val">1,302</div>
+                        <div class="metric-label">Observations Audited</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-val">0.9774</div>
+                        <div class="metric-label">Volatility Persistence (α₁ + β₁)</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-val">65.84%</div>
+                        <div class="metric-label">Day 1 Annual Volatility</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-val">65.17%</div>
+                        <div class="metric-label">Day 30 Annual Volatility</div>
+                    </div>
+                </div>
+
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; font-style: italic;">
+                    *Risk Overlay Strategy: Programmed trailing stop-loss thresholds set to 1.5 times daily expected volatility (6.22% bound) to insulate holdings from intraday tracking noise.
+                </p>
+
+                <div class="tag-row">
+                    <span class="tag">Python</span>
+                    <span class="tag">GARCH(1,1) Optimization</span>
+                    <span class="tag">Stationarity Testing (ADF)</span>
+                    <span class="tag">Risk Overlays</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-meta">
+                        <div class="project-num">PROJECT 03</div>
+                        <h3>Out-of-Sample Return Forecasting: ARIMA vs. Deep Learning LSTM</h3>
+                        <p style="color: var(--accent); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem;">Focus: Square Pharmaceuticals PLC (DSE: SQUAREPHARMA)</p>
+                    </div>
+                </div>
+                <p class="project-desc">
+                    Benchmarked classical statistical frameworks against a deep learning, single-layer Long Short-Term Memory recurrent neural network using daily log returns. Applied strict chronological partitioning (70% Train / 15% Validation / 15% Test) to protect out-of-sample data integrity against look-ahead errors.
+                </p>
+
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <div class="metric-val">0.0121</div>
+                        <div class="metric-label">ARIMA Test RMSE</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-val">50.23%</div>
+                        <div class="metric-label">ARIMA Directional Hit Rate</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-val">0.0123</div>
+                        <div class="metric-label">LSTM Test RMSE</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-val">49.81%</div>
+                        <div class="metric-label">LSTM Directional Hit Rate</div>
+                    </div>
+                </div>
+
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; font-style: italic;">
+                    *Operational Selection Rule: Selected the completely transparent, instantaneous ARIMA pipeline over the deep learning engine, adhering strictly to the Principle of Parsimony (Occam's Razor) due to low asset signal-to-noise limits.
+                </p>
+
+                <div class="tag-row">
+                    <span class="tag">Econometric ARIMA</span>
+                    <span class="tag">LSTM Recurrent Networks</span>
+                    <span class="tag">Out-Of-Sample Partitioning</span>
+                    <span class="tag">Model Generalization</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" style="text-align: center; padding-bottom: 8rem;">
+            <h2>Initiate Connection</h2>
+            <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem auto;">
+                Available for discussion regarding financial analytics pipelines, quantitative internship matches, or asset framework implementations.
+            </p>
+            <a href="mailto:your.email@example.com" class="btn-primary">Connect via Email</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Tanjilla Tabassum Tarin. Engineered with full industrial AI compliance protocols and audited econometric modeling frameworks.</p>
+    </footer>
+
+</body>
+</html>
